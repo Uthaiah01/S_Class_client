@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S CLASS INTERIORS — Architecture & Turnkey Living</title>
+<style>
+:root{
+ --bg:#f5f4ef;--surface:#fff;--ink:#17211d;--muted:#68736d;--green:#244d3d;
+ --lime:#d5e5a7;--line:#e5e6df;--gold:#b68a4a;--shadow:0 12px 35px #17211d0d;
+}
+[data-theme="dark"]{
+ --bg:#101412;--surface:#1b2420;--ink:#f1f3ef;--muted:#aab5ad;--green:#d5e5a7;
+ --lime:#d5e5a7;--line:#354139;--gold:#d6b77d;--shadow:0 12px 35px #0005;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Arial,sans-serif;transition:background .25s,color .25s}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.wrap{max-width:1180px;margin:auto;padding:0 28px}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;height:76px}.brand img{display:block;width:112px;height:68px;object-fit:contain}.brand:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.navright{display:flex;align-items:center;gap:18px}.navlinks{display:flex;gap:24px;color:var(--muted);font-size:13px}
+.theme-toggle{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 12px;border-radius:30px;cursor:pointer;font-size:12px;font-weight:700;display:flex;gap:8px;align-items:center}
+.btn{display:inline-block;border:0;background:var(--green);color:#fff;padding:13px 19px;border-radius:4px;cursor:pointer;font-weight:650}
+[data-theme="dark"] .btn{color:#142019}
+.btn.light{background:var(--lime);color:#17211d}
+.hero{padding:64px 0 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{font-size:11px;letter-spacing:2.3px;color:var(--gold);font-weight:800;text-transform:uppercase}
+.hero h1{font-size:clamp(42px,5vw,66px);line-height:1.03;letter-spacing:-2px;margin:18px 0}
+.hero p{color:var(--muted);max-width:510px;font-size:17px}
+.heroimg{height:450px;border-radius:6px;background:linear-gradient(0deg,#13231d33,#13231d00),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85') center/cover;position:relative}
+.imgtag{position:absolute;bottom:20px;left:20px;background:#fff;color:#17211d;padding:12px 16px;font-size:12px}
+.stats{display:flex;gap:34px;margin-top:30px}.stat strong{display:block;font-size:24px}.stat span{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.section{padding:66px 0}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}
+.section h2{font-size:34px;letter-spacing:-1px;margin:8px 0}.muted{color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service,.project,.panel{background:var(--surface);border:1px solid var(--line);border-radius:5px;overflow:hidden;box-shadow:var(--shadow)}
+.service{padding:24px}.num{color:var(--gold);font-size:12px;font-weight:800}.service h3{margin:12px 0 6px}.service p,.project span{color:var(--muted);font-size:13px}
+.project img{width:100%;height:205px;object-fit:cover;display:block}.project div{padding:17px}.project small{color:var(--gold);text-transform:uppercase;letter-spacing:1px;font-size:10px}
+.band{background:var(--green);color:#fff;padding:42px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;gap:25px}
+[data-theme="dark"] .band{background:#263d31}.band p{color:#d5dfd8;max-width:580px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px;border-radius:3px}
+.field textarea{min-height:95px}.field.full{grid-column:1/-1}.panel{padding:26px}
+.bookinglayout{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.notice{background:color-mix(in srgb,var(--lime) 22%,var(--surface));border-left:3px solid var(--green);padding:13px;font-size:12px;color:var(--muted);margin-top:15px}
+.footer{background:#17211d;color:#fff;padding:35px 0;margin-top:60px}.footer .wrap{display:flex;justify-content:space-between;gap:20px;color:#c5cec8;font-size:12px}
+.toast{position:fixed;bottom:20px;right:20px;background:#17211d;color:white;padding:14px 18px;border-radius:4px;display:none;box-shadow:0 8px 25px #0002;z-index:9}
+@media(max-width:760px){.navlinks{display:none}.nav{height:auto;min-height:70px}.navright{gap:8px}.hero,.bookinglayout{grid-template-columns:1fr}.brand img{width:100px;height:64px}.heroimg{height:300px}.grid3{grid-template-columns:1fr}.sectionhead,.band{display:block}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats{gap:18px}.footer .wrap{display:block}}
+</style>
+</head>
+<body>
+<header class="wrap nav">
+ <a class="brand" href="#" aria-label="S Class Interiors home"><img src="s-class-logo.png" alt="S Class Interiors logo"></a>
+ <div class="navright">
+  <nav class="navlinks"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Our process</a><a href="#book">Book consultation</a></nav>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme"><span id="themeIcon">☾</span><span id="themeLabel">Dark mode</span></button>
+  <a class="btn" href="#book">Book an architect ↗</a>
+ </div>
+</header>
+<main>
+<section class="wrap hero"><div><div class="eyebrow">One partner. Every detail.</div><h1>Spaces built around the way you live.</h1><p>From the first sketch to the final fitting, we bring architecture, construction, materials and craftsmanship together under one roof.</p><a class="btn" href="#book">Start your project</a><div class="stats"><div class="stat"><strong>360°</strong><span>End-to-end service</span></div><div class="stat"><strong>1 team</strong><span>Design to delivery</span></div><div class="stat"><strong>A–Z</strong><span>Material solutions</span></div></div></div><div class="heroimg"><div class="imgtag">Thoughtful design. Precise execution.</div></div></section>
+<section class="section wrap" id="services"><div class="sectionhead"><div><div class="eyebrow">What we do</div><h2>Everything your project needs.</h2></div><p class="muted">Choose a complete turnkey package or engage us<br>for selected services and materials.</p></div><div class="grid3">
+<article class="service"><span class="num">01 / DESIGN</span><h3>Architecture & planning</h3><p>Concept design, floor plans, elevations, 3D visualisation, structural coordination and approvals support.</p></article>
+<article class="service"><span class="num">02 / BUILD</span><h3>Civil construction</h3><p>Site preparation, foundations, masonry, concrete, plastering, waterproofing and complete execution.</p></article>
+<article class="service"><span class="num">03 / FINISH</span><h3>Interiors & finishing</h3><p>Tiles, granite, marble, stone, woodwork, doors, windows, painting, ceilings, lighting and fittings.</p></article>
+<article class="service"><span class="num">04 / SERVICES</span><h3>Electrical & plumbing</h3><p>Electrical systems, wiring, switches, sanitaryware, pipes, pumps, fixtures and testing.</p></article>
+<article class="service"><span class="num">05 / MATERIALS</span><h3>Material procurement</h3><p>Curated sourcing for timber, tiles, stone, cement, steel, hardware, plumbing and electrical products.</p></article>
+<article class="service"><span class="num">06 / DELIVERY</span><h3>Project management</h3><p>Skilled technicians, site supervision, quality checks, milestone tracking and final handover.</p></article>
+</div></section>
+<section class="section wrap" id="projects"><div class="sectionhead"><div><div class="eyebrow">Selected work</div><h2>Made with care, built to last.</h2></div><span class="muted">A glimpse of our design language</span></div><div class="grid3">
+<article class="project"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80"><div><small>Residential · Architecture</small><h3>The Courtyard House</h3><span>Warm materials and open living</span></div></article>
+<article class="project"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"><div><small>Interiors · Turnkey</small><h3>Quiet Luxury Apartment</h3><span>Custom joinery and natural stone</span></div></article>
+<article class="project"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80"><div><small>Renovation · Complete</small><h3>Garden View Residence</h3><span>A complete home transformation</span></div></article>
+</div></section>
+<section class="wrap section" id="process"><div class="band"><div><div class="eyebrow" style="color:#d5e5a7">A clear process</div><h2>From conversation to keys.</h2><p>Tell us what you have in mind. We’ll understand your site, define the scope, prepare a transparent proposal and build with clear milestones.</p></div><a class="btn light" href="#book">Plan a consultation ↗</a></div></section>
+<section class="section wrap" id="book"><div class="sectionhead"><div><div class="eyebrow">Let's talk</div><h2>Book an architect consultation.</h2><p class="muted">Share a few details and our team can follow up to confirm your appointment.</p></div></div>
+<div class="bookinglayout"><div class="panel"><form id="bookingForm"><div class="formgrid">
+<div class="field"><label>Your name *</label><input name="name" required placeholder="Full name"></div><div class="field"><label>Phone number *</label><input name="phone" required placeholder="+91 98765 43210"></div>
+<div class="field"><label>Email</label><input name="email" type="email" placeholder="you@example.com"></div><div class="field"><label>Project location *</label><input name="location" required placeholder="Area / City"></div>
+<div class="field"><label>I'm looking for *</label><select name="service" required><option value="">Select service</option><option>Complete turnkey construction</option><option>Architecture & design only</option><option>Civil construction</option><option>Interior design & execution</option><option>Renovation</option><option>Materials supply only</option><option>Labour / technician contract</option></select></div>
+<div class="field"><label>Contract preference</label><select name="contract"><option>Need guidance</option><option>Material + labour</option><option>Labour only (client supplies materials)</option><option>Materials only</option><option>Design only</option></select></div>
+<div class="field"><label>Preferred date *</label><input name="date" type="date" required></div><div class="field"><label>Preferred time *</label><select name="time" required><option value="">Choose a time</option><option>10:00 AM</option><option>11:30 AM</option><option>2:00 PM</option><option>3:30 PM</option><option>5:00 PM</option></select></div>
+<div class="field"><label>Approx. built-up area</label><input name="area" placeholder="e.g. 2,000 sq. ft."></div><div class="field"><label>Estimated budget</label><select name="budget"><option>Not decided</option><option>Below ₹25 lakh</option><option>₹25–50 lakh</option><option>₹50 lakh–₹1 crore</option><option>Above ₹1 crore</option></select></div>
+<div class="field full"><label>Tell us about your project</label><textarea name="details" placeholder="Plot size, number of floors, style, requirements, timeline..."></textarea></div>
+<div class="field full"><button class="btn" type="submit">Request appointment ↗</button></div></div></form><div class="notice">Demo mode: requests are saved in this browser. No real appointment is confirmed or message sent.</div></div>
+<aside class="panel"><div class="eyebrow">Your project, supported</div><h3>What happens next?</h3><p class="muted">01 — Our coordinator reviews your request.</p><p class="muted">02 — We contact you to confirm a suitable time.</p><p class="muted">03 — An architect discusses your brief and site.</p><p class="muted">04 — You receive a proposed scope and next steps.</p><hr style="border:0;border-top:1px solid var(--line);margin:24px 0"><h3>Contract options</h3><p class="muted"><b>Turnkey:</b> Materials, labour, supervision and execution managed together.</p><p class="muted"><b>Labour-only:</b> Your materials, our skilled workforce and site coordination.</p><p class="muted"><b>Materials-only:</b> Sourcing and supply for selected categories.</p><p class="muted"><b>Design-only:</b> Architectural and interior design services.</p></aside></div></section>
+</main>
+<footer class="footer"><div class="wrap"><div><b>FORMA</b><br>Architecture · Build · Interiors</div><div>Thoughtful design. Precise execution.<br>Client portal demonstration.</div><div>Client portal · Demo v1.1</div></div></footer>
+<div class="toast" id="toast"></div>
+<script>
+const root=document.documentElement;
+const toggle=document.getElementById('themeToggle');
+function applyTheme(theme){
+ root.dataset.theme=theme;
+ const dark=theme==='dark';
+ document.getElementById('themeIcon').textContent=dark?'☀':'☾';
+ document.getElementById('themeLabel').textContent=dark?'Light mode':'Dark mode';
+ toggle.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+ localStorage.setItem('forma_client_theme',theme);
+}
+const saved=localStorage.getItem('forma_client_theme');
+applyTheme(saved==='dark'?'dark':'light');
+toggle.addEventListener('click',()=>applyTheme(root.dataset.theme==='dark'?'light':'dark'));
+document.querySelector('[name=date]').min=new Date().toISOString().slice(0,10);
+document.getElementById('bookingForm').addEventListener('submit',e=>{
+ e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());
+ d.id='REQ-'+Date.now().toString().slice(-6);d.status='New';d.created=new Date().toLocaleString();
+ const a=JSON.parse(localStorage.getItem('forma_demo_requests')||'[]');a.unshift(d);
+ localStorage.setItem('forma_demo_requests',JSON.stringify(a));
+ const t=document.getElementById('toast');t.textContent='Request saved! Open the Operations Portal to view it.';
+ t.style.display='block';setTimeout(()=>t.style.display='none',4500);e.target.reset();
+});
+</script>
+</body></html>
